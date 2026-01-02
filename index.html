@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>New Year ✨</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      overflow: hidden;
+      font-family: 'Poppins', sans-serif;
+      color: #fff;
+      background: radial-gradient(circle at top, #2b1055, #0b1026 60%, #000);
+    }
+
+    /* ---------- PAGE LAYOUT ---------- */
+    .page {
+      position: absolute;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .page.active {
+      display: flex;
+      opacity: 1;
+      transform: scale(1);
+      animation: pageSlideIn 1s ease forwards;
+    }
+
+    @keyframes pageSlideIn {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ---------- GLASS CARD ---------- */
+    .card {
+      position: relative;
+      max-width: 780px;
+      padding: 75px 60px;
+      border-radius: 46px;
+      background: rgba(255,255,255,0.1);
+      backdrop-filter: blur(28px);
+      -webkit-backdrop-filter: blur(28px);
+      border: 1px solid rgba(255,255,255,0.18);
+      box-shadow: 0 20px 50px rgba(255,200,255,0.25);
+      text-align: center;
+      z-index: 2;
+      animation: cardFloat 8s ease-in-out infinite;
+    }
+
+    @keyframes cardFloat {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(-16px); }
+    }
+
+    /* Glass reflection (subtle) */
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: linear-gradient(130deg,
+        rgba(255,255,255,0.25),
+        rgba(255,255,255,0.02),
+        rgba(255,255,255,0.15)
+      );
+      opacity: 0.45;
+      pointer-events: none;
+    }
+
+    .card * {
+      position: relative;
+      z-index: 2;
+    }
+
+    /* ---------- TYPOGRAPHY ---------- */
+    h1 {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(2.5rem, 8vw, 4.3rem);
+      margin-bottom: 26px;
+      color: #ffeef5;
+    }
+
+    p {
+      font-size: clamp(1rem, 3vw, 1.28rem);
+      line-height: 2;
+      margin-bottom: 44px;
+      color: #f6eaf2;
+      opacity: 0.95;
+    }
+
+    .year {
+      font-size: clamp(3rem, 10vw, 5.2rem);
+      font-weight: 600;
+      margin: 26px 0;
+      color: #ffd1dc;
+    }
+
+    /* ---------- BUTTON ---------- */
+    button {
+      padding: 18px 60px;
+      border-radius: 70px;
+      border: none;
+      font-size: 1.15rem;
+      font-weight: 500;
+      cursor: pointer;
+      background: linear-gradient(135deg, #ffe6f0, #ffb7d5);
+      color: #3a001f;
+      box-shadow: 0 20px 60px rgba(255,183,213,0.85);
+      transition: transform .35s ease, box-shadow .35s ease;
+    }
+
+    button:hover {
+      transform: translateY(-6px) scale(1.08);
+      box-shadow: 0 30px 90px rgba(255,183,213,1), 0 0 20px rgba(255,255,255,0.5);
+    }
+
+    button:active {
+      transform: scale(0.96);
+    }
+
+    /* Make the surprise emoji part of heading */
+    .hidden-emoji {
+      cursor: pointer;
+      display: inline-block;
+    }
+
+    /* ---------- BACKGROUND ANIMATIONS ---------- */
+    .heart {
+      position: fixed;
+      bottom: -20px;
+      font-size: 22px;
+      opacity: 0.35;
+      animation: floatHeart 12s linear forwards;
+      z-index: 1;
+    }
+
+    @keyframes floatHeart {
+      to { transform: translateY(-120vh) rotate(720deg); opacity: 0; }
+    }
+
+    .star {
+      position: fixed;
+      top: 110vh;
+      font-size: 10px;
+      opacity: 0.8;
+      animation: floatStar 18s linear forwards;
+      z-index: 0;
+    }
+
+    @keyframes floatStar {
+      to { transform: translateY(-130vh); opacity: 0; }
+    }
+
+    canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+  </style>
+</head>
+<body>
+
+<canvas id="fireworks"></canvas>
+
+<!-- PAGE 1 -->
+<div class="page active" id="page1">
+  <div class="card">
+    <h1>Hey Paaruuu ✨</h1>
+    <p>
+      Ethre pettan aale ee year poye, 
+Ee year il kore happy moments um athil koodthal sad um indayenn ariya...
+Athokke ivde ittitt pokkonam athum pidichond enganum adtha kollathek poya 😾 adi kittue.....! 💖
+    </p>
+    <button onclick="nextPage(2)">Continue 🌙</button>
+  </div>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="page2">
+  <div class="card">
+    <h1>You Mean A Lot 💫</h1>
+    <p>
+      Ninne njn parichya pettitt 2 month aayi, crct parnja ninte b'day nte ann (oct 31) but 2 month pole alla nml parchya petitt kore aaya pole aan enik feel chyne ,it's just bcz of you!
+Bcz, njn aarum ayitum ithrem cmpny ayitilla until I met you ❤️‍🩹 🌸
+    </p>
+    <button onclick="nextPage(3)">One Last Thing ✨</button>
+  </div>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page" id="page3">
+  <div class="card">
+    <!-- Hidden surprise emoji part of heading -->
+    <h1>
+      Happy New Year 
+      <span class="hidden-emoji" onclick="goToSurprisePage()">🎁</span>
+    </h1>
+    <div class="year" id="year"></div>
+    <p>
+     Ee kollam indaye pole adtha kollavum ivde okke thanne indavanam, 
+    Wishing You a Happy New Year 💖
+    </p>
+    <!-- Celebrate button removed from this page -->
+  </div>
+</div>
+
+<!-- Surprise Page -->
+<!-- Surprise Page -->
+<div class="page" id="page4">
+  <div class="card">
+    <h1>Surprise! 🎉</h1>
+
+    <!-- GIF -->
+    <img 
+      src="https://tenor.com/view/animal-bunny-rabbit-cute-gift-gif-3108004718554287797.gif
+" 
+      alt="Celebration GIF"
+      class="surprise-gif"
+    />
+
+    <p>
+      Inna 🧠 ithum kkodi vecho nink upakara pedum 😂 Appo Engana adtha kollam polikualle Paaru Mole 😁 💖
+    </p>
+
+    <button onclick="startCelebration()">Celebrate 🎉</button>
+  </div>
+</div>
+
+
+<script>
+  // Set current year
+  document.getElementById('year').textContent = 2026;
+
+  // Page navigation
+  function nextPage(n) {
+    const current = document.querySelector('.page.active');
+    const next = document.getElementById('page' + n);
+
+    current.style.opacity = 0;
+    current.style.transform = 'scale(0.95)';
+
+    setTimeout(() => {
+      current.classList.remove('active');
+      current.style.opacity = '';
+      current.style.transform = '';
+      next.classList.add('active');
+    }, 700);
+  }
+
+  // Floating hearts
+  setInterval(() => {
+    const active = document.querySelector('#page1.active, #page2.active');
+    if (active) {
+      const h = document.createElement('div');
+      h.className = 'heart';
+      h.textContent = '💖';
+      h.style.left = Math.random() * 100 + 'vw';
+      h.style.fontSize = 18 + Math.random() * 18 + 'px';
+      h.style.transform = `rotate(${Math.random()*360}deg)`;
+      document.body.appendChild(h);
+      setTimeout(() => h.remove(), 12000);
+    }
+  }, 700);
+
+  // Floating stars
+  setInterval(() => {
+    const s = document.createElement('div');
+    s.className = 'star';
+    s.textContent = '✦';
+    s.style.left = Math.random() * 100 + 'vw';
+    s.style.fontSize = 6 + Math.random() * 8 + 'px';
+    document.body.appendChild(s);
+    setTimeout(() => s.remove(), 18000);
+  }, 500);
+
+  // Fireworks
+  const canvas = document.getElementById('fireworks');
+  const ctx = canvas.getContext('2d');
+  function resize(){ canvas.width = innerWidth; canvas.height = innerHeight; }
+  resize(); addEventListener('resize', resize);
+
+  let particles = [];
+
+  function startCelebration() {
+    setInterval(() => {
+      const x = Math.random() * canvas.width;
+      const y = Math.random() * canvas.height * 0.45;
+      const colors = ['#ffd1dc','#ff4d6d','#c77dff','#4cc9f0','#ffff66','#ff9933'];
+      for (let i = 0; i < 60; i++) {
+        particles.push({
+          x, y,
+          a: Math.random() * Math.PI * 2,
+          s: Math.random() * 5 + 2,
+          c: colors[Math.floor(Math.random()*colors.length)],
+          l: 90
+        });
+      }
+    }, 800);
+  }
+
+  function animate() {
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    particles.forEach((p,i) => {
+      p.x += Math.cos(p.a) * p.s;
+      p.y += Math.sin(p.a) * p.s;
+      p.l--;
+      ctx.fillStyle = p.c;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, 2, 0, Math.PI*2);
+      ctx.fill();
+      if (p.l <= 0) particles.splice(i,1);
+    });
+    requestAnimationFrame(animate);
+  }
+  animate();
+
+  // Hidden surprise click handler
+  function goToSurprisePage() {
+    nextPage(4);
+  }
+</script>
+
+</body>
+</html>
